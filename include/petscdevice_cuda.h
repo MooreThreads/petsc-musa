@@ -5,6 +5,10 @@
 
 /* MANSEC = Sys */
 
+#if PetscDefined(HAVE_MUSA)
+  #include <petscdevice_musa.h>
+#else /* !PETSC_HAVE_MUSA -- original CUDA path */
+
 #if defined(__NVCC__) || defined(__CUDACC__)
   #define PETSC_USING_NVCC 1
 #endif
@@ -166,6 +170,8 @@ PETSC_EXTERN PetscErrorCode PetscCUSOLVERDnGetHandle(cusolverDnHandle_t *);
 PETSC_EXTERN PetscErrorCode PetscGetCurrentCUDAStream(cudaStream_t *);
 
 #endif // PETSC_HAVE_CUDA
+
+#endif /* !PETSC_HAVE_MUSA -- end of original CUDA path */
 
 // these can also be defined in petscdevice_hip.h so we undef and define them *only* if the
 // current compiler is NVCC. In this case if petscdevice_hip.h is included first, the macros

@@ -10,10 +10,10 @@
   #error using both nvcc and hipcc at the same time?
 #endif
 
-#if PetscDefined(HAVE_CUDA) || PetscDefined(HAVE_HIP)
+#if PetscDefined(HAVE_CUDA) || PetscDefined(HAVE_HIP) || PetscDefined(HAVE_MUSA)
   #define PETSC_HAVE_CUPM 1
 #endif
 
-#if PetscDefined(USING_NVCC) || PetscDefined(USING_HCC)
+#if PetscDefined(USING_NVCC) || PetscDefined(USING_HCC) || PetscDefined(HAVE_MUSA)
   #define PETSC_USING_CUPMCC 1
 #endif
